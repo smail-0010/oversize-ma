@@ -77,11 +77,19 @@ header.site{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)
   border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;margin-bottom:16px}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
 .hero h1{
-  font-family:"Arial Black",Impact,"Cairo",sans-serif;
-  font-size:clamp(46px,12vw,104px);line-height:.9;letter-spacing:-3px;
+  font-family:"Arial Black",Impact,"Segoe UI",sans-serif;
+  font-size:clamp(38px,10vw,104px);line-height:.88;letter-spacing:-5px;
   margin:0 0 14px;direction:ltr;text-align:right;font-weight:900;
+  text-transform:uppercase;
+  background:linear-gradient(100deg,#1233a8 0%,#1a46e0 26%,#6d86ff 48%,#1a46e0 72%,#1233a8 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 8px rgba(26,70,224,.18));
+  animation:heroShimmer 9s linear infinite;
 }
-.hero h1 span{color:var(--accent)}
+.hero h1 span{color:inherit}
+@keyframes heroShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 .hero .lead{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:46ch}
 .price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
 .price-now{font-size:clamp(34px,6vw,46px);font-weight:900;color:var(--accent);line-height:1}
@@ -317,4 +325,5 @@ footer .brand small{color:#8f9bc0}
 
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .hero h1{animation:none!important}
 }

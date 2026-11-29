@@ -119,10 +119,10 @@ const CONFIG = {
   const sumHint = $("#sumHint");
 
   const COLOR_IMAGES = {
-    "أسود": { src: "images/black.webp", alt: "جاكيط شتوي أسود بقصة Oversize" },
-    "أخضر": { src: "images/green.webp", alt: "جاكيط شتوي أخضر بقصة Oversize" },
-    "أزرق فاتح": { src: "images/light-blue.webp", alt: "جاكيط شتوي أزرق فاتح بقصة Oversize" },
-    "بيج": { src: "images/beige.webp", alt: "جاكيط شتوي بيج بقصة Oversize" }
+    "أسود": { src: "images/black.webp", w: 1078, h: 1280, alt: "زوجان يرتديان جاكيت شتوي أسود بقصة Oversize" },
+    "أخضر": { src: "images/green.webp", w: 1170, h: 1202, alt: "زوجان يرتديان جاكيت شتوي أخضر بقصة Oversize" },
+    "أزرق فاتح": { src: "images/light-blue.webp", w: 1145, h: 1168, alt: "زوجان يرتديان جاكيت شتوي أزرق فاتح بقصة Oversize" },
+    "بيج": { src: "images/beige.webp", w: 1091, h: 1136, alt: "زوجان يرتديان جاكيت شتوي بيج بقصة Oversize" }
   };
 
   const PHONE_RE = /^(0|\+212|00212)[67]\d{8}$/;
@@ -186,6 +186,8 @@ const CONFIG = {
         const hero = $("#heroImage");
         hero.src = pic.src;
         hero.alt = pic.alt;
+        hero.width = pic.w;
+        hero.height = pic.h;
       }
     } else {
       $$('[data-pick="color2"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === value)));

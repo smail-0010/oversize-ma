@@ -72,6 +72,7 @@ header.site{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)
 /* ---------- hero ---------- */
 .hero{padding:36px 0 30px;background:linear-gradient(180deg,#fff 0%,#f7f9ff 100%);overflow:hidden}
 .hero-grid{display:grid;gap:30px;align-items:center}
+.hero-copy{container-type:inline-size;min-width:0}
 @media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);
   border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;margin-bottom:16px}
@@ -87,6 +88,7 @@ header.site{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)
   color:transparent;-webkit-text-fill-color:transparent;
   filter:drop-shadow(0 3px 8px rgba(26,70,224,.18));
   animation:heroShimmer 9s linear infinite;
+  font-size:min(104px,18cqw);
 }
 .hero h1 span{color:inherit}
 @keyframes heroShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}

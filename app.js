@@ -125,6 +125,79 @@ const CONFIG = {
     "بيج": { src: "images/beige.webp", w: 1170, h: 1462, alt: "جاكيت بافر بيج بقصة Oversize، صورة أمامية على خلفية رمادية" }
   };
 
+  /* ---------- صور الگاليري (حقيقية) ---------- */
+  const GALLERY = [
+    { src: "images/black.webp", w: 1170, h: 1462, color: "أسود", label: "أسود · القدام",
+      alt: "جاكيت بافر أسود بقصة Oversize، صورة أمامية على خلفية رمادية" },
+    { src: "images/black-collar.webp", w: 923, h: 1154, color: "أسود", label: "أسود · الياقة والسحاب",
+      alt: "ياقة عالية وسحاب معدني فجاكيط أسود Oversize — تصويرة من قريب" },
+    { src: "images/black-fabric.webp", w: 873, h: 1092, color: "أسود", label: "أسود · القماش",
+      alt: "قماش جاكيط أسود Oversize من قريب: حشو وخياطة" },
+    { src: "images/beige.webp", w: 1170, h: 1462, color: "بيج", label: "بيج · القدام",
+      alt: "جاكيت بافر بيج بقصة Oversize، صورة أمامية على خلفية رمادية" },
+    { src: "images/beige-collar.webp", w: 923, h: 1154, color: "بيج", label: "بيج · الياقة والسحاب",
+      alt: "ياقة عالية وسحاب فجاكيط بيج Oversize — تصويرة من قريب" },
+    { src: "images/beige-fabric.webp", w: 873, h: 1092, color: "بيج", label: "بيج · القماش",
+      alt: "قماش جاكيط بيج Oversize من قريب: حشو وخياطة" },
+    { src: "images/green.webp", w: 1170, h: 1202, color: "أخضر", label: "أخضر",
+      alt: "زوجان كيلبسو جاكيط شتوي أخضر بقصة Oversize" },
+    { src: "images/light-blue.webp", w: 1145, h: 1168, color: "أزرق فاتح", label: "أزرق فاتح",
+      alt: "زوجان كيلبسو جاكيط شتوي أزرق فاتح بقصة Oversize" }
+  ];
+
+  /* ---------- الگاليري ---------- */
+  const galImg = $("#galImg");
+  const galLabel = $("#galLabel");
+  const galCount = $("#galCount");
+  const galThumbs = $("#galThumbs");
+  const galStage = $("#galleryStage");
+  let galIndex = Math.max(0, GALLERY.findIndex((g) => g.color === state.color1));
+
+  function galShow(i) {
+    galIndex = (i + GALLERY.length) % GALLERY.length;
+    const item = GALLERY[galIndex];
+    galImg.src = item.src;
+    galImg.alt = item.alt;
+    galImg.width = item.w;
+    galImg.height = item.h;
+    galLabel.textContent = item.label;
+    galCount.textContent = (galIndex + 1) + " / " + GALLERY.length;
+    Array.from(galThumbs.children).forEach((t, j) => t.setAttribute("aria-current", String(j === galIndex)));
+    new Image().src = GALLERY[(galIndex + 1) % GALLERY.length].src;
+  }
+
+  if (galImg && galThumbs) {
+    GALLERY.forEach((g, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "gal-thumb";
+      b.setAttribute("aria-label", "شوف: " + g.label);
+      const im = document.createElement("img");
+      im.src = g.src;
+      im.alt = "";
+      im.loading = "lazy";
+      im.width = g.w;
+      im.height = g.h;
+      b.append(im);
+      b.addEventListener("click", () => galShow(i));
+      galThumbs.append(b);
+    });
+
+    $("#galPrev").addEventListener("click", () => galShow(galIndex - 1));
+    $("#galNext").addEventListener("click", () => galShow(galIndex + 1));
+
+    let galTx = null;
+    galStage.addEventListener("touchstart", (e) => { galTx = e.touches[0].clientX; }, { passive: true });
+    galStage.addEventListener("touchend", (e) => {
+      if (galTx === null) return;
+      const d = e.changedTouches[0].clientX - galTx;
+      galTx = null;
+      if (Math.abs(d) > 40) galShow(galIndex + (d < 0 ? 1 : -1));
+    }, { passive: true });
+
+    galShow(galIndex);
+  }
+
   const PHONE_RE = /^(0|\+212|00212)[67]\d{8}$/;
   const cleanPhone = (v) => v.replace(/[\s\-().]/g, "");
   const normalizePhone = (v) => {
@@ -189,6 +262,8 @@ const CONFIG = {
         hero.width = pic.w;
         hero.height = pic.h;
       }
+      const gi = GALLERY.findIndex((g) => g.color === value);
+      if (gi > -1) galShow(gi);
     } else {
       $$('[data-pick="color2"]').forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.value === value)));
     }
